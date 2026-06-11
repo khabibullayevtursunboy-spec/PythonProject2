@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Talabalar</title>
+    <style>
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f9;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+
+        .navbar {
+            width: 100%;
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+        }
+
+        .navbar-container {
+            width: 100%;
+            max-width: 1100px;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-sizing: border-box;
+        }
+
+        .navbar-logo {
+            font-size: 20px;
+            font-weight: 700;
+            color: #2c3e50;
+            letter-spacing: 0.5px;
+        }
+
+        .navbar-menu {
+            display: flex;
+            gap: 20px;
+        }
+
+        .navbar-item {
+            color: #64748b;
+            font-weight: 500;
+            font-size: 15px;
+            padding: 8px 12px;
+            border-radius: 6px;
+        }
+
+        .navbar-item:hover, .navbar-item.active {
+            color: #3498db;
+            background-color: #f1f5f9;
+        }
+        /* --------------------------- */
+
+
+        .content-wrapper {
+            width: 100%;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            box-sizing: border-box;
+        }
+
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+
+        h1 {
+            font-size: 24px;
+            color: #2c3e50;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+
+        a {
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+
+        .btn-add {
+            display: inline-block;
+            background-color: #2ecc71;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        .btn-add:hover {
+            background-color: #27ae60;
+            transform: translateY(-1px);
+        }
+
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: #e0e0e0;
+            margin-bottom: 20px;
+        }
+
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+
+        li {
+            background: #f8f9fa;
+            padding: 14px 20px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #edf2f7;
+        }
+
+        li:hover {
+            background: #f1f3f5;
+        }
+
+
+        .student-link {
+            color: #2980b9;
+            font-weight: 500;
+        }
+
+        .student-link:hover {
+            color: #3498db;
+        }
+
+
+        .btn-delete {
+            color: #e74c3c;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+
+        .btn-delete:hover {
+            background: #fce8e6;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="navbar-container">
+        <a href="{% url 'talaba-list' %}" class="navbar-logo">Students School</a>
+
+        <div class="navbar-menu">
+            <a href="{% url 'talaba-list' %}" class="navbar-item active">Bosh sahifa</a>
+            <a href="{% url 'talaba-add' %}" class="navbar-item">Yangi talaba</a>
+        </div>
+    </div>
+</nav>
+<div class="content-wrapper">
+    <div class="container">
+        <h1>Talabalar ro'yxati</h1>
+
+        <a href="{% url 'talaba-add' %}" class="btn-add">
+            Yangi talaba qo'shish
+        </a>
+
+        <hr>
+
+        <ul>
+            {% for talaba in talabalar %}
+                <li>
+                    <a href="{% url 'talaba-detail' talaba.pk %}" class="student-link">
+                        {{ talaba.ism }} {{ talaba.familiya }}
+                    </a>
+
+                    <a href="{% url 'talaba-delete' talaba.pk %}" class="btn-delete">
+                        O'chirish
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+
+</body>
+</html>

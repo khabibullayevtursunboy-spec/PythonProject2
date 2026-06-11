@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Talabani o'chirish</title>
+    <style>
+        /* Umumiy sahifa dizayni */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f9;
+            color: #333;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Konteyner (o'rtadagi quti) */
+        .container {
+            width: 100%;
+            max-width: 450px;
+            background: #ffffff;
+            padding: 35px 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+        /* Ogohlantirish sarlavhasi */
+        h2 {
+            font-size: 20px;
+            color: #2c3e50;
+            margin-top: 0;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        /* Diqqatni tortuvchi qo'shimcha matn */
+        .warning-text {
+            color: #e74c3c;
+            font-size: 14px;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+
+        /* Forma va Tugmalar joylashuvi */
+        .actions {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        /* Ha, o'chirish tugmasi */
+        .btn-delete {
+            width: 100%;
+            background-color: #e74c3c;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+        }
+
+        .btn-delete:hover {
+            background-color: #c0392b;
+        }
+
+        .btn-delete:active {
+            transform: scale(0.98);
+        }
+
+        /* Bekor qilish tugmasi (Havola) */
+        .btn-cancel {
+            display: block;
+            background-color: #f1f3f5;
+            color: #495057;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-cancel:hover {
+            background-color: #e2e6ea;
+            color: #212529;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>
+        {{ object.ism }} {{ object.familiya }} ni o'chirasizmi?
+    </h2>
+    <div class="warning-text">Bu amalni ortga qaytarib bo'lmaydi!</div>
+
+    <div class="actions">
+        <form method="post" style="margin: 0; width: 100%;">
+            {% csrf_token %}
+            <button type="submit" class="btn-delete">
+                Ha, o'chirilsin
+            </button>
+        </form>
+
+        <a href="{% url 'talaba-list' %}" class="btn-cancel">
+            Bekor qilish
+        </a>
+    </div>
+</div>
+
+</body>
+</html>

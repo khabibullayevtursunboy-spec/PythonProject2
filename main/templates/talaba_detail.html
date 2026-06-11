@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ student.ism }} haqida</title>
+    <style>
+        /* Umumiy sahifa dizayni */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f9;
+            color: #333;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Profil kartasi konteyneri */
+        .profile-card {
+            width: 100%;
+            max-width: 500px;
+            background: #ffffff;
+            padding: 35px 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Talaba ismi-familiyasi (Sarlavha) */
+        h1 {
+            font-size: 24px;
+            color: #2c3e50;
+            margin-top: 0;
+            margin-bottom: 25px;
+            text-align: center;
+            border-bottom: 2px solid #edf2f7;
+            padding-bottom: 15px;
+        }
+
+        /* Ma'lumotlar bloki */
+        .info-group {
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px dashed #f1f3f5;
+        }
+
+        /* Ma'lumot nomi (Chap tomon) */
+        .info-label {
+            font-weight: 600;
+            color: #7f8c8d;
+            text-transform: capitalize;
+        }
+
+        /* Ma'lumot qiymati (O'ng tomon) */
+        .info-value {
+            color: #2c3e50;
+            font-weight: 500;
+        }
+
+        /* Orqaga qaytish tugmasi */
+        .btn-back {
+            display: block;
+            text-align: center;
+            background-color: #3498db;
+            color: white;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background-color 0.2s ease;
+            margin-top: 30px;
+        }
+
+        .btn-back:hover {
+            background-color: #2980b9;
+        }
+    </style>
+</head>
+<body>
+
+<div class="profile-card">
+    <h1>{{ talaba.ism }} {{ talaba.familiya }}</h1>
+
+    <div class="info-group">
+        <span class="info-label">Ismi:</span>
+        <span class="info-value">{{ talaba.ism }}</span>
+    </div>
+
+    <div class="info-group">
+        <span class="info-label">Familiyasi:</span>
+        <span class="info-value">{{ talaba.familiya }}</span>
+    </div>
+
+    <div class="info-group">
+        <span class="info-label">Kursi:</span>
+        <span class="info-value">{{ talaba.kurs }}-kurs</span>
+    </div>
+
+    <div class="info-group">
+        <span class="info-label">Yoshi:</span>
+        <span class="info-value">{{ talaba.yosh }} da</span>
+    </div>
+
+    <a href="{% url 'talaba-list' %}" class="btn-back">
+        Ro'yxatga qaytish
+    </a>
+</div>
+
+</body>
+</html>
